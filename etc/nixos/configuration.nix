@@ -29,20 +29,34 @@ in
   # You can choose your kernel simply by setting the boot.kernelPackages option 
   boot.kernelPackages = pkgs.linuxPackages_latest;
   
-  # ThinkPad battery + power
+  # 1. Daemon térmico oficial da Intel (essencial para ultrabooks)
+  services.thermald.enable = true;
+
+  # 2. Gerenciamento de energia e frequência (TLP)
+  # Desative o power-profiles-daemon se usar GNOME/KDE para evitar conflitos
+  services.power-profiles-daemon.enable = false;
   services.tlp = {
     enable = true;
     settings = {
-      CPU_SCALING_GOVERNOR_ON_BAT="powersave";
-      CPU_SCALING_GOVERNOR_ON_AC="powersave";
-      CPU_ENERGY_PERF_POLICY_ON_BAT="powersave";
-      CPU_ENERGY_PERF_POLICY_ON_AC="powersave";
-      PLATFORM_PROFILE_ON_BAT="low-power";
-      PLATFORM_PROFILE_ON_AC="powersave";
-      CPU_MAX_PERF_ON_AC = 70;
-      CPU_MAX_PERF_ON_BAT = 50;
+      # Mantém o perfil focado em economia/temperatura baixa
+      CPU_SCALING_GOVERNOR_ON_AC = "powersave";
+      CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
+
+      CPU_ENERGY_PERF_POLICY_ON_AC = "balance_power";
+      CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
+
+      # Limita o Turbo Boost (principal responsável pelos picos de calor no X1C6)
+      CPU_NO_TURBO_ON_AC = 1; # Mude para 1 se quiser silêncio e frio absolutos na tomada
+      CPU_NO_TURBO_ON_BAT = 1;
+
+      # Perfil de plataforma da Lenovo (cool / balanced / performance)
+      PLATFORM_PROFILE_ON_AC = "balanced";
+      PLATFORM_PROFILE_ON_BAT = "low-power";
     };
   };
+
+  # 3. Microcode Intel atualizado
+  hardware.cpu.intel.updateMicrocode = true;
 
   # No X11
   services.xserver.enable = false;
