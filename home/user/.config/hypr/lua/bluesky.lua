@@ -45,7 +45,7 @@ local waypaper    = "waypaper"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function () 
-   hl.exec_cmd("hyprbar & reloadwaybar & waypaper --restore &  mako & waybar & dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XAUTHORITY  &")
+     hl.exec_cmd("hyprbar & waypaper --restore &  mako & reloadwaybar &")
 end)
 
 
@@ -104,7 +104,7 @@ hl.config({
         allow_tearing = false,
         extend_border_grab_area = 1,
         hover_icon_on_border = true,
-        layout = "master",
+        layout = "dwindle",
     },
 
     decoration = {
@@ -118,7 +118,7 @@ hl.config({
         shadow = {
             enabled      = true,
             range        = 6,
-            render_power = 6,
+            render_power = 4,
             color        = 0xee444444,
         },
 
@@ -233,7 +233,7 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,       bezier 
 for i = 1, 7 do
     hl.workspace_rule({
         workspace = tostring(i),
-        persistent = true,
+        persistent = false,
     })
 end
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
@@ -547,8 +547,8 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name  = "Gimp-2.10",
-    match = { class = "Gimp-2.10"},
+    name  = "gimp",
+    match = { class = "gimp"},
     workspace = 6,
 })
 
