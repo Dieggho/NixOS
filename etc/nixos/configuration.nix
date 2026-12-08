@@ -1,5 +1,15 @@
 { config, pkgs, ... }:
 
+let
+  myHyprPlugins = pkgs.symlinkJoin {
+    name = "hyprland-plugins";
+    paths = with pkgs.hyprlandPlugins; [
+      hyprbars
+      borders-plus-plus
+    ];
+  };
+in
+
 {
   imports =
     [ 
@@ -8,45 +18,28 @@
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
-  boot.initrd.systemd.enable = true;
   boot.plymouth.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   
-  # Hardening
-  boot.kernel.sysctl = {
-  "kernel.randomize_va_space" = 2;
-  "vm.mmap_rnd_bits" = 32;
-  "vm.mmap_rnd_compat_bits" = 16;
-  };
-
-  nixpkgs.config.hardening = {
-  enable = true;
-  pie = true;
-  relro = "full";
-  now = true;
-  stackprotector = true;
-  fortify = true;
-  };
-
   # Enable Wifi
   networking.hostName = "X1-Carbon"; # Define your hostname.
   networking.wireless.iwd.enable = true;
   networking.networkmanager.enable = false;
  
   # You can choose your kernel simply by setting the boot.kernelPackages option 
-  # boot.kernelPackages = pkgs.linuxPackages;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
   
   # ThinkPad battery + power
   services.tlp = {
     enable = true;
     settings = {
       CPU_SCALING_GOVERNOR_ON_BAT="powersave";
-      CPU_SCALING_GOVERNOR_ON_AC="performance";
-      CPU_ENERGY_PERF_POLICY_ON_BAT="power";
-      CPU_ENERGY_PERF_POLICY_ON_AC="performance";
+      CPU_SCALING_GOVERNOR_ON_AC="powersave";
+      CPU_ENERGY_PERF_POLICY_ON_BAT="powersave";
+      CPU_ENERGY_PERF_POLICY_ON_AC="powersave";
       PLATFORM_PROFILE_ON_BAT="low-power";
-      PLATFORM_PROFILE_ON_AC="performance";
-      CPU_MAX_PERF_ON_AC = 50;
+      PLATFORM_PROFILE_ON_AC="powersave";
+      CPU_MAX_PERF_ON_AC = 70;
       CPU_MAX_PERF_ON_BAT = 50;
     };
   };
@@ -128,11 +121,11 @@
 
   # Enable packages
   programs.udevil.enable = true;
-  programs.waybar.enable = true;
   programs.hyprlock.enable = true;  
+
   programs.hyprland = {
     enable = true;
-  }; 
+  };
 
   # Default shell
   users.defaultUserShell = pkgs.mksh;
@@ -151,6 +144,7 @@
 
   # Remove defalt packages
   programs.xwayland.enable = false;
+  programs.nano.enable = false;
 
   # List packages installed in system profile. To search, run:
   environment.systemPackages = with pkgs; [
@@ -174,7 +168,6 @@
    gsimplecal
    gtkgreet
    gucharmap
-   hyprlandPlugins.hyprbars
    hyprpicker
    imv
    iwgtk
@@ -190,10 +183,10 @@
    pavucontrol
    pcmanfm
    python3
-   simple-mtpfs
    slurp
    transmission_4
    unzip
+   waybar
    waypaper
    wf-recorder
   ];
@@ -209,6 +202,7 @@
     XDG_BIN_HOME    = "$HOME/.local/bin";
     QT_WAYLAND_DISABLE_WINDOWDECORATION = 1;
     PATH = "$PATH:${XDG_BIN_HOME}";
+    HYPR_PLUGIN_DIR = "${myHyprPlugins}/lib";
   };
  
   # Unbloat system
@@ -230,5 +224,5 @@
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
 
-  system.stateVersion = "25.11"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 }

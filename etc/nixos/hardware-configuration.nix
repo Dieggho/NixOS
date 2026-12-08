@@ -13,17 +13,10 @@
   boot.extraModulePackages = [ ];
   boot.loader.timeout = 3;
   boot.consoleLogLevel = 0;
-  boot.initrd.verbose = false;
   boot.kernelParams = [
-        "udev.log_level=3"
-        "udev.log_priority=3"
         "acpi_backlight=video"
         "fbcon=nodefer"
-        "slab_nomerge"
-        "page_alloc.shuffle=1"
-        "pti=on"
         "nvme.noacpi=1"
-        "nvme_core.default_ps_max_latency_us=0"
         "nowatchdog"
         "quiet"
         "splash"
@@ -37,10 +30,10 @@
       fsType = "ext4";
     };
 
-  boot.initrd.luks.devices."root".device = "/dev/disk/by-uuid/eebac66d-58fa-4453-b98b-0b9ddfa39599";
+  boot.initrd.luks.devices."root".device = "/dev/disk/by-uuid/093873f3-7b3b-4e1e-b577-3a6d7995e0fc";
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/45D9-DAF5";
+    { device = "/dev/disk/by-uuid/8B72-43BD";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
