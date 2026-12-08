@@ -1,0 +1,23 @@
+[main]
+line-height=15
+letter-spacing=0.5
+horizontal-pad= 20
+vertical-pad=15
+inner-pad=15
+hide-prompt=true
+layer=overlay
+font=Sans:size=7
+
+[border]
+width=3
+radius=15
+selection-radius=7 
+
+[colors]
+background=F2F3FCff
+text=444444ff
+selection=5378B6ff
+selection-text=ffffffff
+border=5378B6ff
+match=89b4faff
+selection-match=89b4faff
